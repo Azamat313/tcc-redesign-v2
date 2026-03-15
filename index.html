@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransCaspian Cargo — Connecting World via Central Asia</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#f5f7fa;color:#1a1a2e;font-family:'Montserrat',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border .3s}
+.nav.scrolled{background:rgba(245,247,250,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,64,175,.1)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-logo img{height:36px;filter:brightness(0) saturate(100%) invert(18%) sepia(90%) saturate(2000%) hue-rotate(215deg) brightness(95%)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:12px;color:rgba(26,26,46,.6);font-weight:600;letter-spacing:.05em;transition:color .3s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:#1e40af}
+.nav-links a.active::after{width:100%}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#1e40af;transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang-switch{display:flex;gap:4px;background:rgba(26,26,46,.05);border-radius:20px;padding:3px;border:1px solid rgba(26,26,46,.08)}
+.lang-btn{padding:5px 12px;border-radius:16px;font-size:11px;font-weight:600;border:none;cursor:pointer;background:transparent;color:rgba(26,26,46,.4);transition:all .3s}
+.lang-btn.active{background:#1e40af;color:#fff}
+.nav-cta{background:#1e40af;color:#fff;padding:8px 20px;border-radius:20px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:background .3s}
+.nav-cta:hover{background:#1d4ed8}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,#f5f7fa,#edf0f5,#e5e9f0)}
+.hero-grid{position:absolute;inset:0;opacity:.02;background:linear-gradient(rgba(30,64,175,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(30,64,175,.3) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:20;max-width:1200px;margin:0 auto;padding:100px 32px 0;text-align:center}
+.hero-badges{display:flex;justify-content:center;gap:16px;margin-bottom:20px}
+.hero-badges span{color:rgba(26,26,46,.35);font-size:13px;font-weight:500}
+.hero-title{font-size:clamp(28px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:16px;max-width:700px;margin-left:auto;margin-right:auto}
+.hero-title .bracket{color:rgba(26,26,46,.8)}
+.hero-title .gold{background:linear-gradient(90deg,#1e40af,#3b82f6,#1e40af);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.typing-cursor{color:#1e40af;font-weight:300;animation:blink .7s infinite}
+.typing-cursor.done{opacity:0;transition:opacity .5s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-sub{font-size:clamp(13px,1.5vw,16px);color:rgba(26,26,46,.45);max-width:550px;margin:0 auto 24px;line-height:1.7}
+.hero-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.btn-gold{background:#1e40af;color:#fff;padding:14px 28px;border-radius:28px;font-weight:700;font-size:13px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(30,64,175,.2);transition:all .3s}
+.btn-gold:hover{background:#1d4ed8;transform:scale(1.04)}
+.btn-outline{background:transparent;color:rgba(26,26,46,.75);padding:14px 28px;border-radius:28px;font-weight:600;font-size:13px;border:1px solid rgba(26,26,46,.15);cursor:pointer;transition:all .3s}
+.btn-outline:hover{border-color:rgba(26,26,46,.35);background:rgba(26,26,46,.03)}
+
+/* Side columns */
+.hero-sides{position:absolute;bottom:40px;left:0;right:0;z-index:20;max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:220px 1fr 220px;align-items:end;pointer-events:none}
+.side-left,.side-right{pointer-events:auto}
+.side-left .side-label{font-size:10px;color:rgba(30,64,175,.5);text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px}
+.side-left h3{font-size:18px;font-weight:800;line-height:1.25;margin-bottom:4px;color:#1a1a2e;opacity:1}
+.side-left p{font-size:12px;color:rgba(26,26,46,.6);line-height:1.5;margin-bottom:8px}
+.side-link{font-size:11px;color:#1e40af;font-weight:600;display:inline-flex;align-items:center;gap:4px;transition:color .3s}
+.side-link:hover{color:#3b82f6}
+.side-right .side-label{font-size:10px;color:rgba(30,64,175,.5);text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px;text-align:right}
+.stat-item{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;justify-content:flex-end}
+.stat-val{font-size:24px;font-weight:900;color:#1e40af;line-height:1;white-space:nowrap}
+.stat-val small{font-size:11px;color:rgba(26,26,46,.4);margin-left:2px}
+.stat-label{font-size:9px;color:rgba(26,26,46,.55);line-height:1.3;text-align:right}
+.stat-divider{width:100%;height:1px;background:rgba(26,26,46,.06);margin:5px 0}
+
+/* Globe */
+.globe-wrap{position:absolute;bottom:0;left:50%;transform:translateX(-50%) translateY(45%);width:min(1000px,80vw);aspect-ratio:1;z-index:10}
+.globe-wrap canvas{width:100%!important;height:100%!important}
+.hero-fade{position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,#f5f7fa,transparent);z-index:15}
+.hero-bottom{position:relative;z-index:20;max-width:1200px;margin:0 auto;padding:0 24px 16px;display:flex;justify-content:space-between;align-items:center}
+.hero-bottom p{font-size:9px;color:rgba(26,26,46,.12);letter-spacing:.15em;text-transform:uppercase}
+
+/* SECTIONS */
+.section{padding:80px 24px;max-width:1200px;margin:0 auto}
+.section-label{font-size:12px;color:#1e40af;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(24px,3.5vw,40px);font-weight:800;margin-bottom:40px;line-height:1.15}
+.section-title .gold{color:#1e40af}
+
+/* MISSION */
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;position:relative}
+.mission-text p{color:rgba(26,26,46,.45);font-size:15px;line-height:1.8;margin-bottom:20px}
+.founder{display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1px solid rgba(26,26,46,.08)}
+.founder-avatar{width:48px;height:48px;border-radius:50%;background:rgba(30,64,175,.1);border:2px solid rgba(30,64,175,.3);display:flex;align-items:center;justify-content:center;color:#1e40af;font-weight:700;font-size:14px;overflow:hidden;flex-shrink:0}
+.founder-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.founder-name{font-weight:600;font-size:14px}
+.founder-role{font-size:11px;color:rgba(26,26,46,.35)}
+
+.connect-card{background:transparent;border:none;border-radius:0;padding:0}
+.connect-card h3{font-size:22px;font-weight:700;text-align:center;margin-bottom:24px}
+.connect-card h3 .gold{color:#1e40af}
+.connect-card{position:relative}
+.mission-grid{position:relative}
+.connect-item{display:flex;align-items:center;gap:14px;background:rgba(26,26,46,.04);border-radius:12px;padding:14px 20px;margin-bottom:10px;border:1px solid rgba(26,26,46,.04);transition:all .4s;position:relative;z-index:2}
+.connect-item:hover{border-color:rgba(30,64,175,.3);background:rgba(30,64,175,.06)}
+.connect-icon{width:40px;height:40px;border-radius:10px;background:rgba(26,26,46,.03);border:1px solid rgba(26,26,46,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .6s;color:rgba(26,26,46,.2)}
+.connect-icon svg{width:20px;height:20px}
+.connect-item.lit .connect-icon{color:#1e40af;background:rgba(30,64,175,.1);border-color:rgba(30,64,175,.35);box-shadow:0 0 20px rgba(30,64,175,.2)}
+.connect-item span{color:rgba(26,26,46,.4);font-weight:500;font-size:14px;transition:color .5s}
+.connect-item.lit span{color:#1e40af}
+
+/* DIRECTIONS */
+.dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dir-row2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:680px;margin:20px auto 0}
+.dir-card{position:relative;background:rgba(26,26,46,.02);border:1px solid rgba(26,26,46,.06);border-radius:16px;padding:32px 28px 28px;transition:all .4s;overflow:hidden}
+.dir-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#1e40af,transparent);opacity:0;transition:opacity .4s}
+.dir-card:hover{border-color:rgba(30,64,175,.25);transform:translateY(-6px);background:rgba(30,64,175,.03)}
+.dir-card:hover::before{opacity:1}
+.dir-num{position:absolute;top:16px;right:20px;font-size:32px;font-weight:900;color:rgba(30,64,175,.06);line-height:1;transition:color .4s}
+.dir-card:hover .dir-num{color:rgba(30,64,175,.12)}
+.dir-icon-new{width:48px;height:48px;border-radius:12px;background:rgba(30,64,175,.06);border:1px solid rgba(30,64,175,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:rgba(26,26,46,.25);transition:all .4s}
+.dir-icon-new svg{width:22px;height:22px}
+.dir-card:hover .dir-icon-new{color:#1e40af;background:rgba(30,64,175,.1);border-color:rgba(30,64,175,.3);box-shadow:0 0 20px rgba(30,64,175,.1)}
+.dir-card h3{font-size:15px;font-weight:700;margin-bottom:10px;transition:color .3s;color:rgba(26,26,46,.85)}
+.dir-card:hover h3{color:#1e40af}
+.dir-card p{font-size:12px;color:rgba(26,26,46,.35);line-height:1.7;margin-bottom:16px}
+.dir-link{font-size:11px;color:rgba(30,64,175,.4);font-weight:600;transition:color .3s;display:inline-flex;align-items:center;gap:4px}
+.dir-card:hover .dir-link{color:#1e40af}
+.dir-scene{height:100px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(30,64,175,.02);border:1px solid rgba(26,26,46,.04);overflow:hidden;position:relative}
+.dir-scene svg{width:100%;height:100%;padding:4px}
+.dir-scene canvas{width:100%;height:100%;position:absolute;inset:0}
+
+@keyframes drawRoute{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:.7}}
+@keyframes fillRing{to{stroke-dashoffset:20}}
+@keyframes fillRing2{to{stroke-dashoffset:40}}
+@keyframes blockAppear{to{opacity:.5;stroke:#1e40af}}
+@keyframes sparkle{0%{opacity:0;transform:scale(0)}50%{opacity:.6;transform:scale(2)}100%{opacity:0;transform:scale(0)}}
+.dir-bar{transition:height .6s ease,y .6s ease}
+
+/* STATS */
+.stats-section{padding:80px 24px;position:relative;overflow:hidden}
+.stats-section::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,64,175,.03),rgba(30,64,175,.07),rgba(30,64,175,.03))}
+.stats-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;position:relative}
+.stats-box{background:#fff;border:1px solid rgba(30,64,175,.1);border-radius:20px;padding:36px 24px;transition:all .4s;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(26,26,46,.04)}
+.stats-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#1e40af,transparent);opacity:0;transition:opacity .4s}
+.stats-box:hover{border-color:rgba(30,64,175,.25);transform:translateY(-4px)}
+.stats-box:hover::before{opacity:1}
+.stats-icon{display:block;margin:0 auto 12px;width:40px;height:40px;border-radius:10px;background:rgba(30,64,175,.06);border:1px solid rgba(30,64,175,.1);line-height:40px;text-align:center;color:rgba(30,64,175,.4);font-size:18px}
+.stats-num{font-size:48px;font-weight:900;color:#1e40af;line-height:1}
+.stats-num small{font-size:22px;color:rgba(26,26,46,.2);margin-left:4px}
+.stats-desc{font-size:11px;color:rgba(26,26,46,.55);text-transform:uppercase;letter-spacing:.06em;margin-top:8px;line-height:1.5}
+
+/* CONTACT */
+.contact-card{background:linear-gradient(135deg,rgba(30,64,175,.1),rgba(30,64,175,.03));border:1px solid rgba(30,64,175,.15);border-radius:24px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contact-card h2{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.2;margin-bottom:12px}
+.contact-card h2 .gold{color:#1e40af}
+.contact-card>div:first-child p{color:rgba(26,26,46,.4);font-size:14px;margin-bottom:20px;line-height:1.7}
+.contact-details{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.contact-detail{display:flex;align-items:flex-start;gap:12px}
+.contact-detail-icon{width:36px;height:36px;border-radius:10px;background:rgba(30,64,175,.08);border:1px solid rgba(30,64,175,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#1e40af}
+.contact-form input{width:100%;background:rgba(26,26,46,.04);border:1px solid rgba(26,26,46,.08);border-radius:12px;padding:14px 20px;color:#1a1a2e;font-size:14px;font-family:inherit;background:rgba(26,26,46,.04);margin-bottom:10px;outline:none;transition:border .3s}
+.contact-form input::placeholder{color:rgba(26,26,46,.25)}
+.contact-form input:focus{border-color:rgba(30,64,175,.4)}
+.contact-form button{width:100%;background:#1e40af;color:#fff;padding:16px;border-radius:12px;font-weight:700;font-size:14px;border:none;cursor:pointer;font-family:inherit;transition:background .3s}
+.contact-form button:hover{background:#1d4ed8}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(26,26,46,.1);padding:48px 24px}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+.footer-brand img{height:28px;margin-bottom:12px}
+.footer-brand p{font-size:12px;color:rgba(26,26,46,.3);line-height:1.6;margin-bottom:16px}
+.footer-socials{display:flex;gap:8px}
+.footer-socials a{width:32px;height:32px;border-radius:50%;background:rgba(26,26,46,.04);border:1px solid rgba(26,26,46,.07);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(26,26,46,.3);font-weight:700;transition:all .3s}
+.footer-socials a:hover{color:#1e40af;border-color:rgba(30,64,175,.3)}
+.footer-col h4{font-size:11px;font-weight:600;color:rgba(26,26,46,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.footer-col a{display:block;font-size:12px;color:rgba(26,26,46,.3);margin-bottom:10px;transition:color .3s}
+.footer-col a:hover{color:#1e40af}
+.footer-copy{max-width:1200px;margin:24px auto 0;padding-top:20px;border-top:1px solid rgba(26,26,46,.04);text-align:center;font-size:10px;color:rgba(26,26,46,.15)}
+
+@media(max-width:1024px){
+  .nav-links,.side-left,.side-right{display:none!important}
+  .hero-sides{grid-template-columns:1fr}
+  .mission-grid,.contact-card{grid-template-columns:1fr}
+  .dir-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .dir-grid,.footer-inner{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .hero-content{padding-top:80px}
+}
+
+/* Loading states */
+body.loading .nav,body.loading .hero-content,body.loading .hero-sides,body.loading .hero-bottom,
+body.loading .section,body.loading .stats-section,body.loading footer{opacity:0;pointer-events:none}
+
+/* Phase 1: globe centered and big */
+body.loading .globe-wrap{
+  left:50%!important;bottom:50%!important;
+  transform:translateX(-50%) translateY(50%) scale(1.2)!important;
+  opacity:1;
+  transition:none;
+}
+
+/* Globe intro text */
+#globeIntro{position:fixed;z-index:9998;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8vh;pointer-events:none;opacity:0;transition:opacity .8s}
+#globeIntro.show{opacity:1}
+#globeIntro.hide{opacity:0}
+#globeIntro p{color:rgba(30,64,175,.6);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+#globeIntro .intro-sub{color:rgba(26,26,46,.25);font-size:11px;letter-spacing:.1em;margin-top:6px}
+
+/* Phase 2: globe moves to final position */
+body.globe-moving .globe-wrap{
+  transition:all 1.8s cubic-bezier(.4,0,.2,1)!important;
+  left:50%!important;bottom:0!important;
+  transform:translateX(-50%) translateY(45%) scale(1)!important;
+}
+
+/* Phase 3: everything appears */
+.nav,.hero-content,.hero-sides,.hero-bottom{transition:opacity .7s ease,transform .7s ease}
+.section,.stats-section,footer{transition:opacity .6s ease,transform .6s ease}
+
+body.loaded .nav{opacity:1;transform:translateY(0);transition-delay:0s}
+body.loaded .hero-content{opacity:1;transform:translateY(0);transition-delay:.3s}
+body.loaded .hero-sides{opacity:1;transform:translateY(0);transition-delay:.7s}
+body.loaded .hero-bottom{opacity:1;transform:translateY(0);transition-delay:.9s}
+body.loaded .section,body.loaded .stats-section,body.loaded footer{opacity:1;transform:translateY(0);transition-delay:1s}
+
+body.loading .hero-content,body.loading .hero-sides,body.loading .hero-bottom{transform:translateY(20px)}
+body.loading .nav{transform:translateY(-40px)}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" style="position:fixed;inset:0;z-index:9999;background:#f5f7fa;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s;color:#1a1a2e">
+  <img src="https://optim.tildacdn.pro/tild6637-3765-4438-b135-366537363233/-/resize/176x/-/format/webp/noroot.png.webp" alt="TCC" style="width:160px;margin-bottom:32px;opacity:.9">
+  <div style="width:200px;height:3px;background:rgba(26,26,46,.08);border-radius:3px;overflow:hidden">
+    <div id="loaderBar" style="width:0%;height:100%;background:#1e40af;border-radius:3px;transition:width .3s"></div>
+  </div>
+  <p style="margin-top:14px;font-size:11px;color:rgba(26,26,46,.4);letter-spacing:.15em;text-transform:uppercase">Connecting World via Central Asia</p>
+</div>
+
+<!-- Globe intro overlay -->
+<div id="globeIntro">
+  <p>TransCaspian Cargo</p>
+  <p class="intro-sub">Connecting World via Central Asia</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><img src="https://optim.tildacdn.pro/tild6637-3765-4438-b135-366537363233/-/resize/176x/-/format/webp/noroot.png.webp" alt="TCC"></a>
+    <div class="nav-links">
+      <a href="#about" class="active">О НАС</a><a href="#services">УСЛУГИ</a><a href="#courses">НАШИ КУРСЫ</a><a href="#news">НОВОСТИ</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch"><button class="lang-btn active">РУС</button><button class="lang-btn">ҚАЗ</button><button class="lang-btn">ENG</button></div>
+      <button class="nav-cta">КОНТАКТЫ</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badges"><span>• Стратегия</span><span>• Экспертиза</span><span>• Партнёрства</span></div>
+    <h1 class="hero-title"><span class="bracket">[</span> <span class="gold" id="typeTarget"></span><span class="typing-cursor">|</span> <span class="bracket">]</span><br>цепями поставок</h1>
+    <p class="hero-sub">Проектируем и интегрируем устойчивые цепи поставок для бизнеса и институтов региона. Соединяем Восток и Запад через Центральную Азию.</p>
+    <div class="hero-btns"><button class="btn-gold">КАТАЛОГ КУРСОВ TCC</button><button class="btn-outline">СТРАТЕГИЧЕСКИЙ ДИАЛОГ</button></div>
+  </div>
+
+  <div class="hero-sides">
+    <div class="side-left">
+      <div class="side-label">Наша платформа</div>
+      <h3>Расширьте<br>свои горизонты</h3>
+      <p>Стратегический центр управления цепями поставок в Центральной Азии</p>
+      <a href="#about" class="side-link">Узнать больше <span>→</span></a>
+    </div>
+    <div></div>
+    <div class="side-right">
+      <div class="side-label">Цифры компании</div>
+      <div class="stat-item"><div class="stat-val">10+<small>лет</small></div><div class="stat-label">опыта в мировой<br>логистике</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-val">5</div><div class="stat-label">официальных мировых<br>партнеров</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-val">+35%</div><div class="stat-label">выручки партнеров<br>в первый год</div></div>
+    </div>
+  </div>
+
+  <div class="globe-wrap"><canvas id="globe"></canvas></div>
+  <div class="hero-fade"></div>
+  <div class="hero-bottom" style="position:absolute;bottom:12px;left:0;right:0;z-index:20;pointer-events:none"><p>Connecting World via Central Asia</p><p>↓ Scroll</p></div>
+</section>
+
+<!-- MISSION -->
+<section class="section" id="about">
+  <div class="mission-grid">
+    <div class="mission-text">
+      <div class="section-label">Наша миссия</div>
+      <h2 class="section-title">Формируем устойчивое будущее <span class="gold">цепей поставок</span> Центральной Азии</h2>
+      <p>Через развитие стратегического мышления, экспертизы и компетенций, проектирование и интеграцию эффективных SCM-решений, а также построение интеллектуальной экосистемы партнёрств.</p>
+      <div class="founder">
+        <div class="founder-avatar"><img src="https://optim.tildacdn.pro/tild3035-6432-4333-b236-383634636339/-/resize/385x/-/format/webp/man.png.webp" alt="Рустем Бисалиев"></div>
+        <div><div class="founder-name">Рустем Бисалиев</div><div class="founder-role">Основатель и Генеральный Директор, TCC</div></div>
+      </div>
+    </div>
+    <!-- line removed -->
+    <div class="connect-card" id="connectCard">
+      <h3>Мы <span class="gold">соединяем</span></h3>
+      <div class="connect-item"><div class="connect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><span>Восток и Запад</span></div>
+      <div class="connect-item"><div class="connect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div><span>Страны и культуру</span></div>
+      <div class="connect-item"><div class="connect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 22 4-10 4 10"/></svg></div><span>Знание и действие</span></div>
+      <div class="connect-item"><div class="connect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><span>Смысл и структуру</span></div>
+      <div class="connect-item"><div class="connect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 13"/></svg></div><span>Товар и человека</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section class="section" id="services">
+  <div style="text-align:center;margin-bottom:56px">
+    <div class="section-label" style="text-align:center">Что мы делаем</div>
+    <h2 class="section-title" style="text-align:center">Ключевые направления платформы <span class="gold">TCC</span></h2>
+  </div>
+  <div class="dir-grid">
+
+    <!-- 1: Supply Chain Architecture — mini map with cities and routes -->
+    <div class="dir-card" id="dirCard1">
+      <div class="dir-num">01</div>
+      <div class="dir-scene">
+        <canvas id="dirMap" width="400" height="200"></canvas>
+      </div>
+      <h3>Архитектура цепей поставок</h3>
+      <p>Проектируем мультимодальные и трансграничные цепи поставок Центральной Азии, включая ТМТМ, BRI и INSTC.</p>
+      <a href="#" class="dir-link">Подробнее →</a>
+    </div>
+
+    <!-- 2: SCM Analytics — animated chart bars growing -->
+    <div class="dir-card">
+      <div class="dir-num">02</div>
+      <div class="dir-scene">
+        <svg viewBox="0 0 200 80">
+          <line x1="20" y1="75" x2="190" y2="75" stroke="#1e40af" stroke-width=".5" opacity=".15"/>
+          <rect class="dir-bar" x="30" y="75" width="16" height="0" rx="2" fill="#1e40af" opacity=".2" data-h="35"/>
+          <rect class="dir-bar" x="55" y="75" width="16" height="0" rx="2" fill="#1e40af" opacity=".3" data-h="50"/>
+          <rect class="dir-bar" x="80" y="75" width="16" height="0" rx="2" fill="#1e40af" opacity=".2" data-h="30"/>
+          <rect class="dir-bar" x="105" y="75" width="16" height="0" rx="2" fill="#1e40af" opacity=".4" data-h="60"/>
+          <rect class="dir-bar" x="130" y="75" width="16" height="0" rx="2" fill="#1e40af" opacity=".3" data-h="45"/>
+          <rect class="dir-bar" x="155" y="75" width="16" height="0" rx="2" fill="#1e40af" opacity=".5" data-h="65"/>
+          <path class="dir-chart-line" d="M 38 55 L 63 40 L 88 50 L 113 25 L 138 35 L 163 18" fill="none" stroke="#1e40af" stroke-width="1.5" stroke-dasharray="200" stroke-dashoffset="200" opacity=".5"/>
+          <circle class="dir-chart-dot" cx="163" cy="18" r="3" fill="#1e40af" opacity="0"/>
+        </svg>
+      </div>
+      <h3>SCM-аналитика и сценарии</h3>
+      <p>Анализ рынков, коридоров и рисков. Сценарии развития цепей поставок и управленческие решения.</p>
+      <a href="#" class="dir-link">Подробнее →</a>
+    </div>
+
+    <!-- 3: Education — animated progress rings -->
+    <div class="dir-card">
+      <div class="dir-num">03</div>
+      <div class="dir-scene">
+        <svg viewBox="0 0 200 80">
+          <circle cx="50" cy="40" r="25" fill="none" stroke="#1e40af" stroke-width=".5" opacity=".1"/>
+          <circle class="dir-ring" cx="50" cy="40" r="25" fill="none" stroke="#1e40af" stroke-width="2.5" opacity=".4" stroke-dasharray="157" stroke-dashoffset="157" stroke-linecap="round" transform="rotate(-90 50 40)"/>
+          <text class="dir-percent" x="50" y="44" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="800" opacity="0">87%</text>
+          <circle cx="140" cy="40" r="18" fill="none" stroke="#1e40af" stroke-width=".5" opacity=".1"/>
+          <circle class="dir-ring2" cx="140" cy="40" r="18" fill="none" stroke="#1e40af" stroke-width="2" opacity=".3" stroke-dasharray="113" stroke-dashoffset="113" stroke-linecap="round" transform="rotate(-90 140 40)"/>
+          <text class="dir-percent2" x="140" y="44" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="700" opacity="0">64%</text>
+          <text x="50" y="72" text-anchor="middle" fill="#1e40af" font-size="6" opacity=".3">навыки</text>
+          <text x="140" y="68" text-anchor="middle" fill="#1e40af" font-size="6" opacity=".3">рост</text>
+        </svg>
+      </div>
+      <h3>Развитие компетенций</h3>
+      <p>Авторские программы, корпоративные курсы и стратегические мастермайнды для лидеров в логистике.</p>
+      <a href="#" class="dir-link">Подробнее →</a>
+    </div>
+
+  </div>
+  <div class="dir-row2">
+    <!-- 4: Strategy — animated gear/transform -->
+    <div class="dir-card">
+      <div class="dir-num">04</div>
+      <div class="dir-scene">
+        <svg viewBox="0 0 200 80">
+          <rect class="dir-block-old" x="15" y="20" width="60" height="40" rx="4" fill="none" stroke="#1e40af" stroke-width=".8" opacity=".2" stroke-dasharray="3 3"/>
+          <text x="45" y="44" text-anchor="middle" fill="#1e40af" font-size="7" opacity=".2">AS-IS</text>
+          <path class="dir-arrow" d="M 85 40 L 115 40" fill="none" stroke="#1e40af" stroke-width="1.5" opacity="0" marker-end="url(#arrowHead)"/>
+          <defs><marker id="arrowHead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6" fill="none" stroke="#1e40af" stroke-width="1"/></marker></defs>
+          <rect class="dir-block-new" x="125" y="20" width="60" height="40" rx="4" fill="none" stroke="#1e40af" stroke-width="1.2" opacity="0"/>
+          <text class="dir-to-be" x="155" y="44" text-anchor="middle" fill="#1e40af" font-size="7" font-weight="700" opacity="0">TO-BE</text>
+          <circle class="dir-spark" cx="130" cy="22" r="1.5" fill="#1e40af" opacity="0"/>
+          <circle class="dir-spark" cx="182" cy="25" r="1" fill="#1e40af" opacity="0"/>
+          <circle class="dir-spark" cx="175" cy="55" r="1.5" fill="#1e40af" opacity="0"/>
+        </svg>
+      </div>
+      <h3>Стратегия и трансформация SCM</h3>
+      <p>Сопровождаем компании в трансформации цепей поставок: от диагностики до внедрения решений.</p>
+      <a href="#" class="dir-link">Подробнее →</a>
+    </div>
+
+    <!-- 5: Partnerships — logos connecting -->
+    <div class="dir-card" id="dirCard5">
+      <div class="dir-num">05</div>
+      <div class="dir-scene">
+        <canvas id="dirPartners" width="400" height="200"></canvas>
+      </div>
+      <h3>Партнёрства и выход на рынки</h3>
+      <p>Международные партнёрства, отраслевые диалоги, форумы и торговые миссии.</p>
+      <a href="#" class="dir-link">Подробнее →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div style="text-align:center;max-width:1200px;margin:0 auto;padding:0 24px;position:relative">
+    <div class="section-label" style="text-align:center">Почему мы</div>
+    <h2 class="section-title" style="text-align:center">Цифры, которые говорят <span class="gold">сами за себя</span></h2>
+    <div class="stats-grid">
+      <div class="stats-box">
+        <div class="stats-num">10+<small>лет</small></div>
+        <div class="stats-desc">опыта в мировой логистике</div>
+      </div>
+      <div class="stats-box">
+        <div class="stats-num">5</div>
+        <div class="stats-desc">официальных мировых партнеров</div>
+      </div>
+      <div class="stats-box">
+        <div class="stats-num">+35%</div>
+        <div class="stats-desc">выручки партнеров в первый год</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contacts">
+  <div class="contact-card">
+    <div>
+      <div class="section-label">Свяжитесь с нами</div>
+      <h2>Оставьте данные и мы <span class="gold">оперативно свяжемся</span></h2>
+      <p>Получите бесплатную консультацию от наших экспертов по управлению цепями поставок</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div style="font-size:12px;color:rgba(26,26,46,.6);font-weight:600">Офис</div><div style="font-size:11px;color:rgba(26,26,46,.3)">Атырау, пр. Студенческий 52, БЦ Адал</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div style="font-size:12px;color:rgba(26,26,46,.6);font-weight:600">Телефон</div><div style="font-size:11px;color:rgba(26,26,46,.3)">+7 771 054 4898</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="2 3 12 13 22 3"/></svg></div>
+          <div><div style="font-size:12px;color:rgba(26,26,46,.6);font-weight:600">Email</div><div style="font-size:11px;color:rgba(26,26,46,.3)">info@tc-cargo.kz</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Ваше имя">
+      <input type="tel" placeholder="+7 (000) 000-00-00">
+      <input type="email" placeholder="Email">
+      <textarea placeholder="Ваше сообщение" rows="3" style="width:100%;background:rgba(26,26,46,.04);border:1px solid rgba(26,26,46,.08);border-radius:12px;padding:14px 20px;color:#1a1a2e;font-size:14px;font-family:inherit;background:rgba(26,26,46,.04);outline:none;resize:none;transition:border .3s"></textarea>
+      <button>ПОЛУЧИТЬ КОНСУЛЬТАЦИЮ →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://optim.tildacdn.pro/tild6637-3765-4438-b135-366537363233/-/resize/176x/-/format/webp/noroot.png.webp" alt="TCC">
+      <p>Первый интеллектуальный центр стратегического управления цепями поставок в Центральной Азии</p>
+      <div class="footer-socials">
+        <a href="https://wa.link/wrcagw" title="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.11.547 4.093 1.504 5.818L0 24l6.335-1.632A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.82a9.796 9.796 0 0 1-5.09-1.418l-.365-.217-3.781.975.999-3.648-.238-.379A9.798 9.798 0 0 1 2.18 12c0-5.414 4.406-9.82 9.82-9.82 5.414 0 9.82 4.406 9.82 9.82 0 5.414-4.406 9.82-9.82 9.82z"/></svg></a>
+        <a href="https://www.linkedin.com/company/tccargo/" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://www.instagram.com/transcaspian_cargo" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+        <a href="https://www.youtube.com/@TCCHUB-25" title="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <a href="#about">О нас</a><a href="#services">Услуги</a><a href="#courses">Наши курсы</a><a href="#news">Новости и партнерства</a>
+    </div>
+    <div class="footer-col">
+      <h4>Курсы</h4>
+      <a href="#">Логистика с нуля</a><a href="#">BRI Logistics</a><a href="#">Стратегическая навигация</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="https://go.2gis.com/RIQGo">Атырау, пр. Студенческий 52, БЦ Адал</a>
+      <a href="tel:+77710544898">+7 771 054 4898</a>
+      <a href="mailto:info@tc-cargo.kz">info@tc-cargo.kz</a>
+      <span style="font-size:11px;color:rgba(26,26,46,.2);display:block;margin-top:4px">09:00 - 18:00 ПН-ПТ</span>
+    </div>
+  </div>
+  <div class="footer-copy">© 2025 TransCaspian Cargo. Все права защищены.</div>
+</footer>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+// Loader + Globe animation sequence
+document.body.classList.add('loading');
+(function(){
+  const bar=document.getElementById('loaderBar');
+  const loader=document.getElementById('loader');
+  let progress=0;
+
+  const iv=setInterval(()=>{
+    progress+=Math.random()*15+5;
+    if(progress>90)progress=90;
+    bar.style.width=progress+'%';
+  },200);
+
+  window.addEventListener('load',()=>{
+    clearInterval(iv);
+    bar.style.width='100%';
+
+    setTimeout(()=>{
+      // Step 1: Hide loader — reveal globe centered
+      loader.style.opacity='0';
+      loader.style.visibility='hidden';
+      const intro=document.getElementById('globeIntro');
+
+      // Step 2: Show intro text under globe
+      setTimeout(()=>intro.classList.add('show'),400);
+
+      // Step 3: Hold globe in center for 3.5s — let user admire it
+      // Step 4: Fade out intro text
+      setTimeout(()=>intro.classList.add('hide'),3200);
+
+      // Step 5: Move globe to final position
+      setTimeout(()=>{
+        document.body.classList.add('globe-moving');
+        intro.remove();
+
+        // Step 6: UI elements appear after globe lands
+        setTimeout(()=>{
+          document.body.classList.remove('loading');
+          document.body.classList.add('loaded');
+          setTimeout(()=>loader.remove(),500);
+
+          // Step 7: Type "Центр управления" after UI appears
+          setTimeout(()=>{
+            const target=document.getElementById('typeTarget');
+            const cursor=document.querySelector('.typing-cursor');
+            const text='Центр управления';
+            let i=0;
+            function typeChar(){
+              if(i<text.length){
+                target.textContent+=text[i];
+                i++;
+                setTimeout(typeChar,80+Math.random()*60);
+              }else{
+                // Hide cursor after typing done
+                setTimeout(()=>cursor.classList.add('done'),1000);
+              }
+            }
+            typeChar();
+          },500);
+        },2000);
+      },3800);
+    },500);
+  });
+})();
+
+// === CARD 1: Mini map with cities and routes ===
+(function(){
+  const c=document.getElementById('dirMap');
+  if(!c)return;
+  const x=c.getContext('2d');
+  const W=400,H=200;
+  const cities=[
+    {n:'Атырау',x:160,y:60,hub:1},{n:'Алматы',x:280,y:75},
+    {n:'Москва',x:120,y:30},{n:'Стамбул',x:80,y:80},
+    {n:'Дубай',x:180,y:140},{n:'Шанхай',x:360,y:100},
+    {n:'Роттердам',x:40,y:40},{n:'Пекин',x:340,y:65},
+  ];
+  const routes=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[2,6],[5,7]];
+  let t=0;
+
+  function draw(){
+    t+=.005;
+    x.clearRect(0,0,W,H);
+    // Grid dots
+    for(let gx=0;gx<W;gx+=20)for(let gy=0;gy<H;gy+=20){x.fillStyle='rgba(30,64,175,.04)';x.beginPath();x.arc(gx,gy,.5,0,Math.PI*2);x.fill()}
+    // Routes
+    routes.forEach(([a,b],ri)=>{
+      const p1=cities[a],p2=cities[b];
+      const dx=p2.x-p1.x,dy=p2.y-p1.y;
+      const mx=(p1.x+p2.x)/2-dy*.15,my=(p1.y+p2.y)/2+dx*.15;
+      x.beginPath();x.moveTo(p1.x,p1.y);x.quadraticCurveTo(mx,my,p2.x,p2.y);
+      x.strokeStyle='rgba(30,64,175,.1)';x.lineWidth=.6;x.stroke();
+      const tt=((t*.5+ri*.15)%1),it=1-tt;
+      x.shadowColor='rgba(30,64,175,.4)';x.shadowBlur=4;
+      x.fillStyle='#1e40af';x.beginPath();
+      x.arc(it*it*p1.x+2*it*tt*mx+tt*tt*p2.x,it*it*p1.y+2*it*tt*my+tt*tt*p2.y,1.5,0,Math.PI*2);x.fill();
+      x.shadowBlur=0;
+    });
+    // Cities
+    cities.forEach(c=>{
+      if(c.hub){
+        const p=(Math.sin(t*4)+1)/2;
+        x.strokeStyle=`rgba(30,64,175,${.1+p*.1})`;x.lineWidth=.5;
+        x.beginPath();x.arc(c.x,c.y,6+p*4,0,Math.PI*2);x.stroke();
+        x.shadowColor='rgba(59,130,246,.3)';x.shadowBlur=6;
+        x.fillStyle='#3b82f6';x.beginPath();x.arc(c.x,c.y,3,0,Math.PI*2);x.fill();x.shadowBlur=0;
+      }else{
+        x.fillStyle='#1e40af';x.globalAlpha=.4;x.beginPath();x.arc(c.x,c.y,1.5,0,Math.PI*2);x.fill();x.globalAlpha=1;
+      }
+      x.fillStyle='rgba(30,64,175,.3)';x.font='500 5px Montserrat,sans-serif';x.textAlign='center';
+      x.fillText(c.n,c.x,c.y-(c.hub?8:5));
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// === CARD 2: Chart bars — cyclic ===
+(function(){
+  const card=document.querySelector('.dir-card:nth-child(2)');
+  if(!card)return;
+  function cycle(){
+    const bars=card.querySelectorAll('.dir-bar');
+    const line=card.querySelector('.dir-chart-line');
+    const dot=card.querySelector('.dir-chart-dot');
+    // Reset
+    bars.forEach(b=>{b.setAttribute('height','0');b.setAttribute('y','75')});
+    if(line){line.style.animation='none';line.offsetHeight;line.style.animation=''}
+    if(dot){dot.style.animation='none';dot.offsetHeight;dot.style.animation=''}
+    // Grow
+    bars.forEach((b,i)=>{
+      const h=b.getAttribute('data-h');
+      setTimeout(()=>{b.style.transition='height .6s ease,y .6s ease';b.setAttribute('height',h);b.setAttribute('y',75-h)},i*150);
+    });
+    if(line)setTimeout(()=>{line.style.animation='drawRoute 1s ease forwards'},900);
+    if(dot)setTimeout(()=>{dot.style.animation='fadeIn .3s ease forwards'},1800);
+    setTimeout(()=>{
+      bars.forEach(b=>{b.style.transition='height .4s ease,y .4s ease';b.setAttribute('height','0');b.setAttribute('y','75')});
+      if(line){line.style.animation='none'}
+      if(dot){dot.style.animation='none'}
+    },4000);
+  }
+  const obs=new IntersectionObserver(e=>{if(e[0].isIntersecting){cycle();setInterval(cycle,5500);obs.unobserve(card)}},{threshold:.2});
+  obs.observe(card);
+})();
+
+// === CARD 3: Rings — cyclic ===
+(function(){
+  const card=document.querySelector('.dir-card:nth-child(3)');
+  if(!card)return;
+  function cycle(){
+    const r1=card.querySelector('.dir-ring'),r2=card.querySelector('.dir-ring2');
+    const p1=card.querySelector('.dir-percent'),p2=card.querySelector('.dir-percent2');
+    [r1,r2,p1,p2].forEach(el=>{if(el){el.style.animation='none';el.offsetHeight}});
+    if(r1)r1.style.animation='fillRing 1.2s ease forwards';
+    if(r2)setTimeout(()=>{r2.style.animation='fillRing2 1s ease forwards'},300);
+    if(p1)setTimeout(()=>{p1.style.animation='fadeIn .3s ease forwards'},800);
+    if(p2)setTimeout(()=>{p2.style.animation='fadeIn .3s ease forwards'},1000);
+    setTimeout(()=>{
+      [r1,r2,p1,p2].forEach(el=>{if(el){el.style.animation='none';el.offsetHeight}});
+      if(r1)r1.setAttribute('stroke-dashoffset','157');
+      if(r2)r2.setAttribute('stroke-dashoffset','113');
+    },4000);
+  }
+  const obs=new IntersectionObserver(e=>{if(e[0].isIntersecting){cycle();setInterval(cycle,5500);obs.unobserve(card)}},{threshold:.2});
+  obs.observe(card);
+})();
+
+// === CARD 4: Transform — cyclic ===
+(function(){
+  const card=document.querySelector('.dir-card:nth-child(4)');
+  if(!card)return;
+  function cycle(){
+    const els=card.querySelectorAll('.dir-arrow,.dir-block-new,.dir-to-be,.dir-spark');
+    els.forEach(el=>{el.style.animation='none';el.offsetHeight});
+    const arrow=card.querySelector('.dir-arrow');
+    const block=card.querySelector('.dir-block-new');
+    const tobe=card.querySelector('.dir-to-be');
+    const sparks=card.querySelectorAll('.dir-spark');
+    if(arrow)setTimeout(()=>{arrow.style.animation='fadeIn .4s ease forwards'},300);
+    if(block)setTimeout(()=>{block.style.animation='blockAppear .5s ease forwards'},600);
+    if(tobe)setTimeout(()=>{tobe.style.animation='fadeIn .3s ease forwards'},800);
+    sparks.forEach((s,i)=>setTimeout(()=>{s.style.animation='sparkle .6s ease forwards'},900+i*150));
+    setTimeout(()=>{els.forEach(el=>{el.style.animation='none'})},4000);
+  }
+  const obs=new IntersectionObserver(e=>{if(e[0].isIntersecting){cycle();setInterval(cycle,5500);obs.unobserve(card)}},{threshold:.2});
+  obs.observe(card);
+})();
+
+// === CARD 5: Partner logos connecting ===
+(function(){
+  const c=document.getElementById('dirPartners');
+  if(!c)return;
+  const x=c.getContext('2d');
+  const W=400,H=200;
+
+  const logo=new Image();logo.crossOrigin='anonymous';let logoOk=false;
+  logo.onload=()=>{logoOk=true};
+  logo.src='https://optim.tildacdn.pro/tild6637-3765-4438-b135-366537363233/-/resize/176x/-/format/webp/noroot.png.webp';
+
+  const partners=[
+    {n:'Coube',x:80,y:50},{n:'ALMA',x:320,y:50},
+    {n:'Yessenov',x:80,y:150},{n:'WaterTek',x:320,y:150},
+  ];
+  const center={x:200,y:100};
+  let t=0;
+
+  function draw(){
+    t+=.004;
+    x.clearRect(0,0,W,H);
+
+    // Lines from center to partners
+    partners.forEach((p,i)=>{
+      const progress=Math.min(1,((t*0.3+i*0.2)%2));
+      if(progress<1){
+        x.beginPath();x.moveTo(center.x,center.y);
+        x.lineTo(center.x+(p.x-center.x)*progress,center.y+(p.y-center.y)*progress);
+        x.strokeStyle='rgba(30,64,175,.15)';x.lineWidth=.8;x.stroke();
+        // Dot
+        x.shadowColor='rgba(30,64,175,.4)';x.shadowBlur=4;
+        x.fillStyle='#1e40af';x.beginPath();
+        x.arc(center.x+(p.x-center.x)*progress,center.y+(p.y-center.y)*progress,2,0,Math.PI*2);x.fill();
+        x.shadowBlur=0;
+      }else{
+        x.beginPath();x.moveTo(center.x,center.y);x.lineTo(p.x,p.y);
+        x.strokeStyle='rgba(30,64,175,.12)';x.lineWidth=.6;x.stroke();
+      }
+    });
+
+    // Center — TCC logo
+    x.beginPath();x.arc(center.x,center.y,18,0,Math.PI*2);
+    x.fillStyle='rgba(30,64,175,.08)';x.fill();
+    x.strokeStyle='rgba(30,64,175,.25)';x.lineWidth=1;x.stroke();
+    if(logoOk)x.drawImage(logo,center.x-15,center.y-5,30,10);
+
+    // Partner nodes
+    partners.forEach(p=>{
+      x.beginPath();x.arc(p.x,p.y,14,0,Math.PI*2);
+      x.fillStyle='rgba(30,64,175,.05)';x.fill();
+      x.strokeStyle='rgba(30,64,175,.15)';x.lineWidth=.6;x.stroke();
+      x.fillStyle='rgba(30,64,175,.4)';x.font='bold 7px Montserrat,sans-serif';x.textAlign='center';x.textBaseline='middle';
+      x.fillText(p.n,p.x,p.y);
+    });
+
+    // Pulse on center
+    const pulse=(Math.sin(t*3)+1)/2;
+    x.beginPath();x.arc(center.x,center.y,20+pulse*6,0,Math.PI*2);
+    x.strokeStyle=`rgba(30,64,175,${.05+pulse*.08})`;x.lineWidth=.5;x.stroke();
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// === @keyframes for cyclic cards ===
+// (defined in CSS above, referenced here for reset/replay)
+
+// Nav scroll
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>30)});
+
+// Globe with d3
+(function(){
+const canvas=document.getElementById('globe');
+const ctx=canvas.getContext('2d');
+const W=1200,H=1200,radius=510;
+const dpr=Math.min(devicePixelRatio||1,2);
+canvas.width=W*dpr;canvas.height=H*dpr;
+canvas.style.width=W+'px';canvas.style.height=H+'px';
+ctx.scale(dpr,dpr);
+const cx=W/2,cy=H/2;
+
+const projection=d3.geoOrthographic().scale(radius).translate([cx,cy]).clipAngle(90).rotate([-52,-45]);
+const path=d3.geoPath().projection(projection).context(ctx);
+const grat=d3.geoGraticule().step([20,20]);
+
+const cities=[
+  {n:"Атырау",la:47.1,lo:51.9,hub:1},{n:"Алматы",la:43.2,lo:76.9},{n:"Астана",la:51.1,lo:71.4},
+  {n:"Ташкент",la:41.3,lo:69.3},{n:"Баку",la:40.4,lo:49.9},{n:"Стамбул",la:41,lo:29},
+  {n:"Дубай",la:25.2,lo:55.3},{n:"Шанхай",la:31.2,lo:121.5},{n:"Роттердам",la:51.9,lo:4.5},
+  {n:"Москва",la:55.8,lo:37.6},{n:"Мумбаи",la:19.1,lo:72.9},{n:"Пекин",la:39.9,lo:116.4},
+  {n:"Гуанчжоу",la:23.1,lo:113.3},{n:"Сингапур",la:1.35,lo:103.8},{n:"Токио",la:35.7,lo:139.7},
+  {n:"Нью-Йорк",la:40.7,lo:-74},{n:"Лос-Анджелес",la:34.1,lo:-118.2},{n:"Лондон",la:51.5,lo:-.1},
+  {n:"Гамбург",la:53.6,lo:10},{n:"Найроби",la:-1.3,lo:36.8},{n:"Каир",la:30,lo:31.2},
+  {n:"Сан-Паулу",la:-23.5,lo:-46.6}
+];
+const routes=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,9],[0,11],[5,17],[17,15],[7,14],[11,7],[6,10],[0,20],[15,21],[0,8],[0,18]];
+
+const logo=new Image();logo.crossOrigin='anonymous';let logoOk=false;
+logo.onload=()=>{logoOk=true};
+logo.src='https://optim.tildacdn.pro/tild6637-3765-4438-b135-366537363233/-/resize/176x/-/format/webp/noroot.png.webp';
+
+let land=null,dots=[];
+// Load real world map
+fetch('https://raw.githubusercontent.com/martynafford/natural-earth-geojson/refs/heads/master/110m/physical/ne_110m_land.json')
+.then(r=>r.json()).then(data=>{
+  land=data;
+  // Generate halftone dots on land
+  const pip=(pt,poly)=>{let[x,y]=pt,inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let[xi,yi]=poly[i],[xj,yj]=poly[j];if(yi>y!==yj>y&&x<((xj-xi)*(y-yi))/(yj-yi)+xi)inside=!inside}return inside};
+  const inFeat=(pt,f)=>{const g=f.geometry;if(g.type==='Polygon'){if(!pip(pt,g.coordinates[0]))return false;for(let i=1;i<g.coordinates.length;i++)if(pip(pt,g.coordinates[i]))return false;return true}if(g.type==='MultiPolygon'){for(const p of g.coordinates){if(pip(pt,p[0])){let h=false;for(let i=1;i<p.length;i++)if(pip(pt,p[i])){h=true;break}if(!h)return true}}return false}};
+  data.features.forEach(f=>{const[[a,b],[c,d]]=d3.geoBounds(f);for(let lo=a;lo<=c;lo+=2.5)for(let la=b;la<=d;la+=2.5)if(inFeat([lo,la],f))dots.push([lo,la])});
+});
+
+let t=0;
+const rot=projection.rotate();
+
+function render(){
+  t+=.003;
+  rot[0]-=.04; // very slow rotation
+  projection.rotate(rot);
+  ctx.clearRect(0,0,W,H);
+  const sc=projection.scale()/radius;
+
+  // Atmosphere
+  const ag=ctx.createRadialGradient(cx,cy,radius*.85,cx,cy,radius*1.15);
+  ag.addColorStop(0,'rgba(30,64,175,0)');ag.addColorStop(.6,'rgba(30,64,175,.02)');ag.addColorStop(1,'rgba(30,64,175,.08)');
+  ctx.fillStyle=ag;ctx.beginPath();ctx.arc(cx,cy,radius*1.15,0,Math.PI*2);ctx.fill();
+
+  // Globe body
+  const bg=ctx.createRadialGradient(cx-radius*.3,cy-radius*.3,0,cx,cy,radius);
+  bg.addColorStop(0,'#ffffff');bg.addColorStop(.5,'#f0f3f8');bg.addColorStop(1,'#e5e9f0');
+  ctx.fillStyle=bg;ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(30,64,175,.12)';ctx.lineWidth=1.5;ctx.stroke();
+
+  if(!land){requestAnimationFrame(render);return}
+
+  // Graticule
+  ctx.beginPath();path(grat());ctx.strokeStyle='rgba(30,64,175,.06)';ctx.lineWidth=.5*sc;ctx.stroke();
+
+  // Land outlines
+  ctx.beginPath();land.features.forEach(f=>path(f));ctx.strokeStyle='rgba(30,64,175,.18)';ctx.lineWidth=.8*sc;ctx.stroke();
+  // Land fill subtle
+  ctx.beginPath();land.features.forEach(f=>path(f));ctx.fillStyle='rgba(30,64,175,.04)';ctx.fill();
+
+  // Halftone dots
+  dots.forEach(([lo,la])=>{const p=projection([lo,la]);if(p){ctx.beginPath();ctx.arc(p[0],p[1],1*sc,0,Math.PI*2);ctx.fillStyle='rgba(30,64,175,.2)';ctx.fill()}});
+
+  // Routes
+  const pts=cities.map(c=>projection([c.lo,c.la]));
+  routes.forEach(([a,b],ri)=>{
+    const p1=pts[a],p2=pts[b];if(!p1||!p2)return;
+    const d1=d3.geoDistance([cities[a].lo,cities[a].la],projection.invert([cx,cy]));
+    const d2=d3.geoDistance([cities[b].lo,cities[b].la],projection.invert([cx,cy]));
+    if(d1>Math.PI/2&&d2>Math.PI/2)return;
+    const dx=p2[0]-p1[0],dy=p2[1]-p1[1];
+    const mx=(p1[0]+p2[0])/2-dy*.18,my=(p1[1]+p2[1])/2+dx*.18;
+    ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.quadraticCurveTo(mx,my,p2[0],p2[1]);
+    ctx.strokeStyle='rgba(30,64,175,.12)';ctx.lineWidth=.8*sc;ctx.stroke();
+    // Moving dot
+    const tt=((t*.6+ri*.2)%1),it=1-tt;
+    const dotX=it*it*p1[0]+2*it*tt*mx+tt*tt*p2[0];
+    const dotY=it*it*p1[1]+2*it*tt*my+tt*tt*p2[1];
+    ctx.shadowColor='rgba(30,64,175,.5)';ctx.shadowBlur=6;
+    ctx.fillStyle='#1e40af';ctx.beginPath();ctx.arc(dotX,dotY,2.5*sc,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  });
+
+  // Cities
+  pts.forEach((p,i)=>{
+    if(!p)return;const c=cities[i];
+    const dist=d3.geoDistance([c.lo,c.la],projection.invert([cx,cy]));
+    if(dist>Math.PI/2)return;
+    if(c.hub){
+      const pulse=(Math.sin(t*6)+1)/2;
+      ctx.strokeStyle=`rgba(59,130,246,${.08+pulse*.12})`;ctx.lineWidth=1*sc;
+      ctx.beginPath();ctx.arc(p[0],p[1],(12+pulse*10)*sc,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(p[0],p[1],(8+pulse*5)*sc,0,Math.PI*2);ctx.stroke();
+      ctx.shadowColor='rgba(59,130,246,.6)';ctx.shadowBlur=15;
+      ctx.fillStyle='#3b82f6';ctx.beginPath();ctx.arc(p[0],p[1],4.5*sc,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      // Logo card
+      if(logoOk){const lw=50*sc,lh=17*sc,cw=lw+14,ch=lh+10;
+        ctx.fillStyle='rgba(240,243,248,.9)';ctx.beginPath();ctx.roundRect(p[0]-cw/2,p[1]-34*sc,cw,ch,4);ctx.fill();
+        ctx.strokeStyle='rgba(30,64,175,.3)';ctx.lineWidth=.5;ctx.stroke();
+        ctx.drawImage(logo,p[0]-lw/2,p[1]-30*sc,lw,lh)}
+      ctx.fillStyle='rgba(59,130,246,.5)';ctx.font=`600 ${7*sc}px Montserrat,sans-serif`;
+      ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('Атырау, Казахстан',p[0],p[1]+8*sc);
+    }else{
+      ctx.strokeStyle='rgba(30,64,175,.25)';ctx.lineWidth=.5*sc;
+      ctx.beginPath();ctx.arc(p[0],p[1],4*sc,0,Math.PI*2);ctx.stroke();
+      ctx.shadowColor='rgba(30,64,175,.3)';ctx.shadowBlur=4;
+      ctx.fillStyle='#1e40af';ctx.beginPath();ctx.arc(p[0],p[1],2*sc,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle='rgba(30,64,175,.55)';ctx.font=`600 ${7*sc}px Montserrat,sans-serif`;
+      ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(c.n,p[0],p[1]-7*sc);
+    }
+  });
+
+  // Specular
+  const sg=ctx.createRadialGradient(cx-radius*.3,cy-radius*.3,0,cx-radius*.3,cy-radius*.3,radius*.5);
+  sg.addColorStop(0,'rgba(255,255,255,.04)');sg.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.fill();
+
+  requestAnimationFrame(render);
+}
+
+// Drag interaction
+let dragging=false,startX,startY,startRot;
+canvas.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startY=e.clientY;startRot=[...rot];canvas.style.cursor='grabbing'});
+document.addEventListener('mousemove',e=>{if(!dragging)return;rot[0]=startRot[0]+(e.clientX-startX)*.4;rot[1]=Math.max(-60,Math.min(60,startRot[1]-(e.clientY-startY)*.4));projection.rotate(rot)});
+document.addEventListener('mouseup',()=>{dragging=false;canvas.style.cursor='grab'});
+canvas.style.cursor='grab';
+
+requestAnimationFrame(render);
+})();
+
+// Connect animation — line lights up icons sequentially
+(function(){
+  const items = document.querySelectorAll('.connect-item');
+  const card = document.getElementById('connectCard');
+  if(!card || !items.length) return;
+
+  let started = false;
+  let cycle = 0;
+
+  function animateLine(){
+    cycle++;
+    items.forEach(el => el.classList.remove('lit'));
+
+    let i = 0;
+    function lightNext(){
+      if(i >= items.length) {
+        // After all lit, keep them lit for a moment then restart
+        setTimeout(() => {
+          items.forEach(el => el.classList.remove('lit'));
+          setTimeout(animateLine, 1500);
+        }, 2000);
+        return;
+      }
+      items[i].classList.add('lit');
+      i++;
+      setTimeout(lightNext, 600);
+    }
+    lightNext();
+  }
+
+  // Start when section scrolls into view
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting && !started){
+        started = true;
+        setTimeout(animateLine, 500);
+      }
+    });
+  }, {threshold: 0.3});
+
+  observer.observe(card);
+})();
+</script>
+</body>
+</html>
